@@ -3174,9 +3174,8 @@
         const adminOnlyTabs = ['tabSettings', 'tabTeachers', 'tabSubjects', 'tabClasses', 'tabStudents', 'tabRooms', 'tabPrintAdmin'];
         document.querySelectorAll('.sidebar-nav .nav-btn').forEach(btn => {
           const t = btn.getAttribute('data-tab');
-         if (isProctor) {
+          if (isProctor) {
             btn.classList.toggle('hidden', t !== 'tabMonitoring' && t !== 'tabReleaseToken');
-          }
           } else {
             btn.classList.toggle('hidden', !isAdmin && adminOnlyTabs.includes(t));
           }
