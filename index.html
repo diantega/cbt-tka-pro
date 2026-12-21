@@ -1758,34 +1758,31 @@
             </div>
           </div>
 
-          <div class="card" style="background:linear-gradient(135deg,#eff6ff,#ffffff); border-color:#bfdbfe; text-align:center; padding:32px 24px;">
-            <div style="display:inline-flex; align-items:center; gap:8px; margin-bottom:14px;">
-              <span style="font-weight:800; font-size:16px; color:var(--primary-dark);">
-                <i class="fa-solid fa-key"></i> STATUS TOKEN UJIAN SAAT INI
-              </span>
-              <span id="relTokenStatusBadge" class="badge badge-gray">NONAKTIF</span>
-            </div>
-
-            <div id="relTokenCodeDisplay" style="font-family:monospace; font-size:48px; font-weight:800; letter-spacing:10px; color:var(--primary-dark); background:#fff; padding:18px 36px; border:3px dashed var(--primary); border-radius:16px; display:inline-block; margin:10px auto 16px; min-width:300px; box-shadow:var(--shadow-sm);">
-              OFF
-            </div>
-
-            <div id="relTokenCountdownText" style="font-size:14px; color:var(--text-muted); margin-bottom:22px;">
-              Token tidak aktif (siswa langsung masuk ujian tanpa token)
-            </div>
-
-            <div class="admin-only-action" style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px;">
-              <button id="btnRelToggleTokenActive" class="btn btn-primary" onclick="handleToggleGlobalToken()">
-                <i class="fa-solid fa-power-off"></i> Aktifkan Token
-              </button>
-              <button id="btnRelRotateTokenNow" class="btn btn-outline hidden" onclick="handleForceRotateToken()">
-                <i class="fa-solid fa-rotate"></i> Ganti Token Sekarang
-              </button>
-              <button id="btnRelCopyToken" class="btn btn-success hidden" onclick="copyCurrentReleaseToken()">
-                <i class="fa-regular fa-copy"></i> Salin Token
-              </button>
-            </div>
+          <div class="card" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:16px; padding:32px 20px; background:linear-gradient(135deg,#eff6ff,#ffffff); border-color:#bfdbfe;">
+          <div style="display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px;">
+            <span style="font-weight:800; color:var(--primary-dark); font-size:16px; letter-spacing:0.5px;">
+              <i class="fa-solid fa-key"></i> STATUS TOKEN UJIAN SAAT INI
+            </span>
+            <span id="rtTokenStatusBadge" class="badge badge-gray">NONAKTIF</span>
           </div>
+        
+          <div id="rtTokenCodeDisplay" style="font-family:monospace; font-size:40px; font-weight:800; letter-spacing:10px; padding:12px 32px 12px 42px; color:var(--primary-dark); background:#fff; border:2.5px dashed var(--primary); border-radius:14px; display:inline-flex; align-items:center; justify-content:center; min-width:240px;">
+            OFF
+          </div>
+        
+          <div id="rtTokenCountdownText" style="font-size:13.5px; color:var(--text-muted);">
+            Token tidak aktif (siswa langsung masuk ujian tanpa token)
+          </div>
+        
+          <div class="admin-only-action" style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:4px;">
+            <button id="rtBtnToggleToken" class="btn btn-primary" onclick="handleToggleGlobalToken()">
+              <i class="fa-solid fa-power-off"></i> Aktifkan Token
+            </button>
+            <button id="rtBtnRotateToken" class="btn btn-outline hidden" onclick="handleForceRotateToken()">
+              <i class="fa-solid fa-rotate"></i> Ganti Token Sekarang
+            </button>
+          </div>
+        </div>
 
           <div class="card">
             <div class="card-header">
