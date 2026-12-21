@@ -1139,6 +1139,9 @@
         </button>
 
         <div class="nav-section-label">Pelaksanaan & Evaluasi</div>
+        <button class="nav-btn" data-tab="tabReleaseToken" onclick="switchTeacherTab('tabReleaseToken')">
+          <i class="fa-solid fa-key"></i> Rilis Token
+        </button>
         <button class="nav-btn" data-tab="tabExams" onclick="switchTeacherTab('tabExams')">
           <i class="fa-solid fa-laptop-file"></i> Manajemen Ujian
         </button>
@@ -1669,7 +1672,7 @@
           </div>
         </section>
 
-        <!-- ==================== TAB 9: IMPOR SOAL DARI MICROSOFT WORD (.DOCX) ==================== -->
+        <!-- ==================== TAB 9A: IMPOR SOAL DARI MICROSOFT WORD (.DOCX) ==================== -->
         <section id="tabWordImport" class="teacher-tab hidden">
           <div class="page-header">
             <div class="page-title">
@@ -1736,6 +1739,72 @@
                   </tr>
                 </thead>
                 <tbody id="wordPreviewTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 9B: RILIS TOKEN UJIAN ==================== -->
+        <section id="tabReleaseToken" class="teacher-tab hidden">
+          <div class="page-header">
+            <div class="page-title">
+              <h1>Rilis Token Ujian</h1>
+              <p>Kelola dan aktifkan token keamanan ujian secara terpusat (rotasi otomatis setiap 5 menit).</p>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-outline" onclick="refreshReleaseTokenView()">
+                <i class="fa-solid fa-arrows-rotate"></i> Segarkan Status
+              </button>
+            </div>
+          </div>
+
+          <div class="card" style="background:linear-gradient(135deg,#eff6ff,#ffffff); border-color:#bfdbfe; text-align:center; padding:32px 24px;">
+            <div style="display:inline-flex; align-items:center; gap:8px; margin-bottom:14px;">
+              <span style="font-weight:800; font-size:16px; color:var(--primary-dark);">
+                <i class="fa-solid fa-key"></i> STATUS TOKEN UJIAN SAAT INI
+              </span>
+              <span id="relTokenStatusBadge" class="badge badge-gray">NONAKTIF</span>
+            </div>
+
+            <div id="relTokenCodeDisplay" style="font-family:monospace; font-size:48px; font-weight:800; letter-spacing:10px; color:var(--primary-dark); background:#fff; padding:18px 36px; border:3px dashed var(--primary); border-radius:16px; display:inline-block; margin:10px auto 16px; min-width:300px; box-shadow:var(--shadow-sm);">
+              OFF
+            </div>
+
+            <div id="relTokenCountdownText" style="font-size:14px; color:var(--text-muted); margin-bottom:22px;">
+              Token tidak aktif (siswa langsung masuk ujian tanpa token)
+            </div>
+
+            <div class="admin-only-action" style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px;">
+              <button id="btnRelToggleTokenActive" class="btn btn-primary" onclick="handleToggleGlobalToken()">
+                <i class="fa-solid fa-power-off"></i> Aktifkan Token
+              </button>
+              <button id="btnRelRotateTokenNow" class="btn btn-outline hidden" onclick="handleForceRotateToken()">
+                <i class="fa-solid fa-rotate"></i> Ganti Token Sekarang
+              </button>
+              <button id="btnRelCopyToken" class="btn btn-success hidden" onclick="copyCurrentReleaseToken()">
+                <i class="fa-regular fa-copy"></i> Salin Token
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="fa-solid fa-laptop-file" style="color:var(--primary);"></i> Daftar Ujian Aktif Penerima Token</div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Nama Ujian</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Jadwal</th>
+                    <th>Token Terpasang</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="releaseTokenExamsTableBody">
+                  <tr><td colspan="5" style="text-align:center; padding:20px;">Belum ada ujian berstatus Aktif.</td></tr>
+                </tbody>
               </table>
             </div>
           </div>
@@ -3105,8 +3174,9 @@
         const adminOnlyTabs = ['tabSettings', 'tabTeachers', 'tabSubjects', 'tabClasses', 'tabStudents', 'tabRooms', 'tabPrintAdmin'];
         document.querySelectorAll('.sidebar-nav .nav-btn').forEach(btn => {
           const t = btn.getAttribute('data-tab');
-          if (isProctor) {
-            btn.classList.toggle('hidden', t !== 'tabMonitoring');
+         if (isProctor) {
+            btn.classList.toggle('hidden', t !== 'tabMonitoring' && t !== 'tabReleaseToken');
+          }
           } else {
             btn.classList.toggle('hidden', !isAdmin && adminOnlyTabs.includes(t));
           }
@@ -3146,10 +3216,12 @@
 
       document.getElementById('teacherSidebar').classList.remove('open');
 
-      if (tabId === 'tabQuestions') {
+     if (tabId === 'tabQuestions') {
         loadFilteredQuestions();
       } else if (tabId === 'tabMonitoring') {
         loadMonitoringData();
+      } else if (tabId === 'tabReleaseToken') {
+        refreshReleaseTokenView();
       }
     }
 
@@ -6430,23 +6502,39 @@
       const cfg = parseV51Config();
       const isOn = Boolean(cfg.tok);
       const curTok = getActiveGlobalTokenForExam();
+
+      // Elemen di Tab Monitoring
       const badge = document.getElementById('monTokenStatusBadge');
       const codeEl = document.getElementById('monTokenCodeDisplay');
       const cdEl = document.getElementById('monTokenCountdownText');
       const btnTog = document.getElementById('btnToggleTokenActive');
       const btnRot = document.getElementById('btnRotateTokenNow');
-      if (badge) {
-        badge.textContent = isOn ? 'AKTIF (ROTASI 5 MENIT)' : 'NONAKTIF';
-        badge.className = 'badge ' + (isOn ? 'badge-green' : 'badge-gray');
-      }
-      if (codeEl) codeEl.textContent = isOn ? (curTok || '------') : 'OFF';
-      if (btnTog) {
-        btnTog.innerHTML = isOn
-          ? '<i class="fa-solid fa-power-off"></i> Nonaktifkan Token'
-          : '<i class="fa-solid fa-power-off"></i> Aktifkan Token';
-        btnTog.className = 'btn btn-sm ' + (isOn ? 'btn-danger' : 'btn-primary');
-      }
+
+      // Elemen di Tab Rilis Token (Menu Baru)
+      const relBadge = document.getElementById('relTokenStatusBadge');
+      const relCodeEl = document.getElementById('relTokenCodeDisplay');
+      const relCdEl = document.getElementById('relTokenCountdownText');
+      const relBtnTog = document.getElementById('btnRelToggleTokenActive');
+      const relBtnRot = document.getElementById('btnRelRotateTokenNow');
+      const relBtnCopy = document.getElementById('btnRelCopyToken');
+
+      const badgeText = isOn ? 'AKTIF (ROTASI 5 MENIT)' : 'NONAKTIF';
+      const badgeClass = 'badge ' + (isOn ? 'badge-green' : 'badge-gray');
+      const codeText = isOn ? (curTok || '------') : 'OFF';
+      const togHtml = isOn
+        ? '<i class="fa-solid fa-power-off"></i> Nonaktifkan Token'
+        : '<i class="fa-solid fa-power-off"></i> Aktifkan Token';
+
+      if (badge) { badge.textContent = badgeText; badge.className = badgeClass; }
+      if (codeEl) codeEl.textContent = codeText;
+      if (btnTog) { btnTog.innerHTML = togHtml; btnTog.className = 'btn btn-sm ' + (isOn ? 'btn-danger' : 'btn-primary'); }
       if (btnRot) btnRot.classList.toggle('hidden', !isOn);
+
+      if (relBadge) { relBadge.textContent = badgeText; relBadge.className = badgeClass; }
+      if (relCodeEl) relCodeEl.textContent = codeText;
+      if (relBtnTog) { relBtnTog.innerHTML = togHtml; relBtnTog.className = 'btn ' + (isOn ? 'btn-danger' : 'btn-primary'); }
+      if (relBtnRot) relBtnRot.classList.toggle('hidden', !isOn);
+      if (relBtnCopy) relBtnCopy.classList.toggle('hidden', !isOn);
 
       if (_tokenCountdownTimer) { clearInterval(_tokenCountdownTimer); _tokenCountdownTimer = null; }
       if (isOn) {
@@ -6455,8 +6543,15 @@
           const rem = Math.max(0, 300 - elapsed);
           const m = String(Math.floor(rem / 60)).padStart(2, '0');
           const s = String(rem % 60).padStart(2, '0');
-          if (cdEl) cdEl.innerHTML = 'Token otomatis berganti dalam <strong>' + m + ':' + s + '</strong>';
-          if (rem <= 0 && !document.getElementById('tabMonitoring').classList.contains('hidden')) {
+          const cdHtml = 'Token otomatis berganti dalam <strong>' + m + ':' + s + '</strong>';
+          if (cdEl) cdEl.innerHTML = cdHtml;
+          if (relCdEl) relCdEl.innerHTML = cdHtml;
+
+          const monOpen = !document.getElementById('tabMonitoring').classList.contains('hidden');
+          const relTabEl = document.getElementById('tabReleaseToken');
+          const relOpen = relTabEl && !relTabEl.classList.contains('hidden');
+
+          if (rem <= 0 && (monOpen || relOpen)) {
             clearInterval(_tokenCountdownTimer);
             _tokenCountdownTimer = null;
             if (!getCurrentProctorInfo() && STATE.session && STATE.session.IsAdmin !== false) {
@@ -6471,10 +6566,54 @@
         tick();
         _tokenCountdownTimer = setInterval(tick, 1000);
       } else {
-        if (cdEl) cdEl.textContent = 'Token tidak aktif (siswa langsung masuk ujian tanpa token)';
+        const offText = 'Token tidak aktif (siswa langsung masuk ujian tanpa token)';
+        if (cdEl) cdEl.textContent = offText;
+        if (relCdEl) relCdEl.textContent = offText;
       }
+      renderReleaseTokenExamsTable();
     }
 
+    async function refreshReleaseTokenView() {
+      try {
+        const pubSt = await callBackend('getPublicSettings', [], null);
+        if (pubSt) STATE.settings = pubSt;
+      } catch (e) {}
+      applyTokenStatusUI();
+      renderReleaseTokenExamsTable();
+    }
+
+    function renderReleaseTokenExamsTable() {
+      const tbody = document.getElementById('releaseTokenExamsTableBody');
+      if (!tbody) return;
+      const activeExams = (STATE.master.exams || []).filter(ex => ex.Status === 'Aktif');
+      if (activeExams.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px;">Belum ada ujian berstatus Aktif.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = activeExams.map(ex => `
+        <tr>
+          <td><strong>${escapeHtml(ex.ExamTitle)}</strong></td>
+          <td>${escapeHtml(ex.SubjectName)}</td>
+          <td>${escapeHtml(ex.ExamDate)} (${escapeHtml(ex.StartTime)} - ${escapeHtml(ex.EndTime)})</td>
+          <td><code style="font-weight:800; font-size:14px; color:var(--primary-dark);">${escapeHtml(ex.Token || '-')}</code></td>
+          <td>${renderExamStatusBadge(ex.Status)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function copyCurrentReleaseToken() {
+      const tok = getActiveGlobalTokenForExam();
+      if (!tok) {
+        showToast('Token belum aktif.', 'warning');
+        return;
+      }
+      navigator.clipboard.writeText(tok).then(() => {
+        showToast('Token "' + tok + '" berhasil disalin!', 'success');
+      }).catch(() => {
+        showToast('Gagal menyalin token secara otomatis.', 'error');
+      });
+    }
+    
     async function handleToggleGlobalToken() {
       const cfg = parseV51Config();
       const nextOn = !Boolean(cfg.tok);
