@@ -1763,22 +1763,22 @@
             <span style="font-weight:800; color:var(--primary-dark); font-size:16px; letter-spacing:0.5px;">
               <i class="fa-solid fa-key"></i> STATUS TOKEN UJIAN SAAT INI
             </span>
-            <span id="rtTokenStatusBadge" class="badge badge-gray">NONAKTIF</span>
+            <span id="monTokenStatusBadge" class="badge badge-gray">NONAKTIF</span>
           </div>
-        
-          <div id="rtTokenCodeDisplay" style="font-family:monospace; font-size:40px; font-weight:800; letter-spacing:10px; padding:12px 32px 12px 42px; color:var(--primary-dark); background:#fff; border:2.5px dashed var(--primary); border-radius:14px; display:inline-flex; align-items:center; justify-content:center; min-width:240px;">
+
+          <div id="monTokenCodeDisplay" style="font-family:monospace; font-size:40px; font-weight:800; letter-spacing:10px; padding:12px 32px 12px 42px; color:var(--primary-dark); background:#fff; border:2.5px dashed var(--primary); border-radius:14px; display:inline-flex; align-items:center; justify-content:center; min-width:240px;">
             OFF
           </div>
         
-          <div id="rtTokenCountdownText" style="font-size:13.5px; color:var(--text-muted);">
+          <div id="monTokenCountdownText" style="font-size:13.5px; color:var(--text-muted);">
             Token tidak aktif (siswa langsung masuk ujian tanpa token)
           </div>
         
           <div class="admin-only-action" style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:4px;">
-            <button id="rtBtnToggleToken" class="btn btn-primary" onclick="handleToggleGlobalToken()">
+            <button id="btnToggleTokenActive" class="btn btn-primary" onclick="handleToggleGlobalToken()">
               <i class="fa-solid fa-power-off"></i> Aktifkan Token
             </button>
-            <button id="rtBtnRotateToken" class="btn btn-outline hidden" onclick="handleForceRotateToken()">
+            <button id="btnRotateTokenNow" class="btn btn-outline hidden" onclick="handleForceRotateToken()">
               <i class="fa-solid fa-rotate"></i> Ganti Token Sekarang
             </button>
           </div>
