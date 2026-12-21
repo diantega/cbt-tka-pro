@@ -2094,8 +2094,8 @@
         <section id="tabMonitoring" class="teacher-tab hidden">
           <div class="page-header">
             <div class="page-title">
-              <h1>Monitoring Ujian, Token & Reset Login</h1>
-              <p>Kelola token ujian (rotasi otomatis 5 menit), mode keamanan browser/Exambro, pantau pelanggaran, dan reset login peserta.</p>
+              <h1>Monitoring Ujian, Reset Login</h1>
+              <p>Kelola mode keamanan browser/Exambro, pantau pelanggaran, dan reset login peserta.</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button class="btn btn-primary" onclick="loadMonitoringData()">
@@ -2111,28 +2111,6 @@
               <button class="btn btn-outline admin-only-action" style="color:var(--danger); border-color:#fecaca;" onclick="confirmDeleteMonitoringExamHistory()"><i class="fa-solid fa-trash"></i> Hapus Histori Ujian</button>
             </div>
           </div>
-
-          <div class="form-grid" style="margin-bottom:18px;">
-            <div class="card" style="margin-bottom:0; background:linear-gradient(135deg,#eff6ff,#ffffff); border-color:#bfdbfe;">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-                <div style="font-weight:800; color:var(--primary-dark);"><i class="fa-solid fa-key"></i> Token Ujian (Rotasi 5 Menit)</div>
-                <span id="monTokenStatusBadge" class="badge badge-gray">NONAKTIF</span>
-              </div>
-              <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
-                <div id="monTokenCodeDisplay" style="font-family:monospace; font-size:28px; font-weight:800; letter-spacing:5px; color:var(--primary-dark); background:#fff; padding:6px 16px; border:2px dashed var(--primary); border-radius:10px;">------</div>
-                <div style="font-size:12.5px; color:var(--text-muted);">
-                  <div id="monTokenCountdownText">Token tidak aktif (siswa masuk tanpa token)</div>
-                </div>
-              </div>
-              <div class="admin-only-action" style="display:flex; flex-wrap:wrap; gap:8px;">
-                <button id="btnToggleTokenActive" class="btn btn-primary btn-sm" onclick="handleToggleGlobalToken()">
-                  <i class="fa-solid fa-power-off"></i> Aktifkan Token
-                </button>
-                <button id="btnRotateTokenNow" class="btn btn-outline btn-sm hidden" onclick="handleForceRotateToken()">
-                  <i class="fa-solid fa-rotate"></i> Ganti Token Sekarang
-                </button>
-              </div>
-            </div>
 
             <div class="card" style="margin-bottom:0; background:#f8fafc;">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
