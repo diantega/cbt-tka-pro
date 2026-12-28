@@ -4179,7 +4179,7 @@
         }
       }
       localStorage.setItem('CBT_PRO_PG_OPT_COUNT', String(targetCnt));
-      const labels = targetCnt === 4 ? ['A', 'B', 'C', 'D'];
+      const labels = targetCnt === 4 ? ['A', 'B', 'C', 'D'] : ['A', 'B', 'C', 'D', 'E'];
       const next = labels.map((lbl, idx) => {
         if (cur[idx]) return Object.assign({}, cur[idx], { OptionLabel: lbl });
         return { OptionLabel: lbl, OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'FALSE' };
@@ -4205,7 +4205,7 @@
       if (optCntWrap) optCntWrap.classList.toggle('hidden', qType !== 'PG' && qType !== 'PGK');
       if (qType === 'PG' || qType === 'PGK') {
         const targetCnt = document.getElementById('mdlQOptionCount') ? (parseInt(document.getElementById('mdlQOptionCount').value, 10) || 4) : 4;
-        const labels = targetCnt === 4 ? ['A', 'B', 'C', 'D'];
+        const labels = targetCnt === 4 ? ['A', 'B', 'C', 'D'] : ['A', 'B', 'C', 'D', 'E'];
         if (window._editorCurrentOptions.length < 4) {
           window._editorCurrentOptions = labels.map((lbl, i) => ({
             OptionLabel: lbl, OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: i === 0 ? 'TRUE' : 'FALSE'
