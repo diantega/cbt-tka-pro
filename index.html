@@ -1067,7 +1067,7 @@
             </div>
           </div>
           <button type="submit" class="btn btn-primary btn-block" style="padding:12px; font-size:15px; margin-top:8px;">
-            <i class="fa-solid fa-right-to-bracket"></i> Masuk Aplikasi
+            <i class="fa-solid fa-right-to-bracket"></i> Login Aplikasi
           </button>
           <button type="button" class="btn btn-outline btn-block" style="padding:10px; font-size:14px; margin-top:8px;" onclick="openQrLoginModal()">
             <i class="fa-solid fa-qrcode"></i> Login dengan QR Code Kartu Siswa
@@ -1080,7 +1080,7 @@
         </div>
 
         <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
-          Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
+          Gunakan akun Guru untuk mengelola ujian atau NISN/Username Siswa untuk mengikuti ujian.
           <div style="margin-top:6px; font-weight:700; color:var(--primary);">CBT Pro Pendidikan Dasar</div>
         </div>
       </div>
@@ -1167,7 +1167,7 @@
           <i class="fa-solid fa-code-branch"></i> <strong>CBT Pro</strong>
         </div>
         <button class="btn btn-danger btn-block" onclick="handleLogout()">
-          <i class="fa-solid fa-power-off"></i> Keluar Sesi
+          <i class="fa-solid fa-power-off"></i> Logout Aplikasi
         </button>
       </div>
     </aside>
@@ -1428,7 +1428,6 @@
                   <tr>
                     <th>Nama Kelas</th>
                     <th>Tingkat Kelas</th>
-                    <th>Jurusan (SMK)</th>
                     <th>Jumlah Siswa</th>
                     <th>Aksi</th>
                   </tr>
@@ -1636,9 +1635,6 @@
                 <option value="7">Kelas 7</option>
                 <option value="8">Kelas 8</option>
                 <option value="9">Kelas 9</option>
-                <option value="10">Kelas 10</option>
-                <option value="11">Kelas 11</option>
-                <option value="12">Kelas 12</option>
               </select>
               <select id="filterQType" class="form-control" onchange="loadFilteredQuestions()">
                 <option value="">-- Semua Jenis Soal --</option>
@@ -2359,7 +2355,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; border-radius:8px; background:#fff; padding:3px;">
         <div>
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT PRO SEKOLAH</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:rgba(255,255,255,0.82);">Portal Peserta Ujian &bull; CBT Pro v6.0</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:rgba(255,255,255,0.82);">Portal Peserta Ujian &bull; CBT Pro</div>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:12px;">
@@ -2368,7 +2364,7 @@
           <i class="fa-solid fa-rotate"></i>
         </button>
         <button class="btn btn-danger btn-sm" onclick="handleLogout()">
-          <i class="fa-solid fa-power-off"></i> Keluar
+          <i class="fa-solid fa-power-off"></i> Logout
         </button>
       </div>
     </header>
@@ -3045,7 +3041,7 @@
 
     function applySchoolBranding() {
       const s = STATE.settings || {};
-      const name = s.SCHOOL_NAME || 'SMP NEGERI UNGGULAN NUSANTARA';
+      const name = s.SCHOOL_NAME || 'SD NEGERI CONTOH';
       const logo = s.SCHOOL_LOGO || 'https://cdn-icons-png.flaticon.com/512/3135/3135755.png';
       const tp = 'TP ' + (s.ACADEMIC_YEAR || '2026/2027') + ' - ' + (s.SEMESTER || 'Ganjil');
 
@@ -3609,18 +3605,14 @@
       const c = STATE.master.classes.find(x => x.ClassID === classId) || {};
       const body = `
         <div class="form-group">
-          <label>Nama Kelas (Contoh: VII-A, X TKJ 1) *</label>
+          <label>Nama Kelas (Contoh: I-A, IX-A) *</label>
           <input type="text" id="mdlClsName" class="form-control" value="${escapeHtml(c.ClassName || '')}" required>
         </div>
         <div class="form-group">
           <label>Tingkat Kelas *</label>
           <select id="mdlClsLevel" class="form-control">
-            ${['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'].map(lvl => `<option value="${lvl}" ${String(c.GradeLevel) === lvl ? 'selected' : ''}>Kelas ${lvl}</option>`).join('')}
+            ${['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(lvl => `<option value="${lvl}" ${String(c.GradeLevel) === lvl ? 'selected' : ''}>Kelas ${lvl}</option>`).join('')}
           </select>
-        </div>
-        <div class="form-group">
-          <label>Nama Jurusan / Kompetensi Keahlian (Opsional — Khusus SMK)</label>
-          <input type="text" id="mdlClsMajor" class="form-control" value="${escapeHtml(c.Major || '')}" placeholder="Kosongkan jika bukan SMK (misal: Teknik Komputer dan Jaringan)">
         </div>
       `;
       const footer = `
@@ -3745,11 +3737,11 @@
             <select id="mdlStdClass" class="form-control">${clsOptions}</select>
           </div>
           <div class="form-group">
-            <label>Username Login (Default = NIS)</label>
-            <input type="text" id="mdlStdUser" class="form-control" value="${escapeHtml(s.Username || '')}" placeholder="Otomatis mengikuti NIS jika kosong">
+            <label>Username Login (Default = NISN)</label>
+            <input type="text" id="mdlStdUser" class="form-control" value="${escapeHtml(s.Username || '')}" placeholder="Otomatis mengikuti NISN jika kosong">
           </div>
           <div class="form-group">
-            <label>Password ${studentId ? '(Kosongkan jika tetap)' : '(Default = NIS jika kosong)'}</label>
+            <label>Password ${studentId ? '(Kosongkan jika tetap)' : '(Default = NISN jika kosong)'}</label>
             <input type="password" id="mdlStdPass" class="form-control" placeholder="${studentId ? 'Kosongkan jika tidak diubah' : 'Default sama dengan NIS'}">
           </div>
         </div>
@@ -4065,7 +4057,6 @@
             <label>Mode Jumlah Opsi (PG / PGK)</label>
             <select id="mdlQOptionCount" class="form-control" onchange="handleEditorOptionCountChange()">
               <option value="4" ${initOptCount === 4 ? 'selected' : ''}>4 Opsi (A, B, C, D — SD/SMP)</option>
-              <option value="5" ${initOptCount === 5 ? 'selected' : ''}>5 Opsi (A, B, C, D, E — SMA/SMK)</option>
             </select>
           </div>
           <div class="form-group">
@@ -4188,7 +4179,7 @@
         }
       }
       localStorage.setItem('CBT_PRO_PG_OPT_COUNT', String(targetCnt));
-      const labels = targetCnt === 5 ? ['A', 'B', 'C', 'D', 'E'] : ['A', 'B', 'C', 'D'];
+      const labels = targetCnt === 4 ? ['A', 'B', 'C', 'D'];
       const next = labels.map((lbl, idx) => {
         if (cur[idx]) return Object.assign({}, cur[idx], { OptionLabel: lbl });
         return { OptionLabel: lbl, OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'FALSE' };
@@ -4214,7 +4205,7 @@
       if (optCntWrap) optCntWrap.classList.toggle('hidden', qType !== 'PG' && qType !== 'PGK');
       if (qType === 'PG' || qType === 'PGK') {
         const targetCnt = document.getElementById('mdlQOptionCount') ? (parseInt(document.getElementById('mdlQOptionCount').value, 10) || 4) : 4;
-        const labels = targetCnt === 5 ? ['A', 'B', 'C', 'D', 'E'] : ['A', 'B', 'C', 'D'];
+        const labels = targetCnt === 4 ? ['A', 'B', 'C', 'D'];
         if (window._editorCurrentOptions.length < 4) {
           window._editorCurrentOptions = labels.map((lbl, i) => ({
             OptionLabel: lbl, OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: i === 0 ? 'TRUE' : 'FALSE'
@@ -8149,7 +8140,7 @@
     }
 
   
-    /* ================= CBT PRO v6.0 CORE FUNCTIONS (GAS SAFE) ================= */
+    /* ================= CBT PRO CORE FUNCTIONS (GAS SAFE) ================= */
     const V60_THEMES = {
       blue:    { primary: '#2563eb', dark: '#1e3a8a', secondary: '#0284c7', light: '#eff6ff', darkLight: 'rgba(37, 99, 235, 0.22)' },
       emerald: { primary: '#059669', dark: '#065f46', secondary: '#10b981', light: '#ecfdf5', darkLight: 'rgba(5, 150, 105, 0.22)' },
@@ -8915,7 +8906,7 @@
     document.addEventListener('DOMContentLoaded', () => { applySavedThemeAndDarkMode(); });
 
   
-    /* ================= CBT PRO v6.0 TAMBAHAN: QR LOGIN, ZOOM SOAL, FILTER ADMIN, KOP KARTU ================= */
+    /* ================= CBT PRO TAMBAHAN: QR LOGIN, ZOOM SOAL, FILTER ADMIN, KOP KARTU ================= */
     const QR_GF_EXP = new Array(512);
     const QR_GF_LOG = new Array(256);
     (function initQrGf() {
