@@ -1277,7 +1277,7 @@
                 <div class="form-grid">
                   <div class="form-group"><label>Nama Sekolah *</label><input type="text" id="setSchoolName" class="form-control" required></div>
                   <div class="form-group"><label>Tahun Pelajaran *</label><input type="text" id="setAcademicYear" class="form-control" placeholder="2026/2027" required></div>
-                  <div class="form-group"><label>Semester *</label><select id="setSemester" class="form-control"><option value="Ganjil">Ganjil</option><option value="Genap">Genap</option></select></div>
+                  <div class="form-group"><label>Semester</label><select id="setSemester" class="form-control"><option value="Ganjil">Ganjil</option><option value="Genap">Genap</option><option value="NONE">Tidak Ditampilkan (None)</option></select></div>
                   <div class="form-group"><label>Zona Waktu Sekolah *</label><select id="setTimezone" class="form-control"><option value="WIB">WIB (Asia/Jakarta - UTC+7)</option><option value="WITA">WITA (Asia/Makassar - UTC+8)</option><option value="WIT">WIT (Asia/Jayapura - UTC+9)</option></select></div>
                   <div class="form-group"><label>Nama Kepala Sekolah *</label><input type="text" id="setPrincipalName" class="form-control" required></div>
                   <div class="form-group"><label>NIP Kepala Sekolah</label><input type="text" id="setPrincipalNip" class="form-control"></div>
@@ -2984,7 +2984,9 @@
       const s = STATE.settings || {};
       const name = s.SCHOOL_NAME || 'SMP NEGERI UNGGULAN NUSANTARA';
       const logo = s.SCHOOL_LOGO || 'https://cdn-icons-png.flaticon.com/512/3135/3135755.png';
-      const tp = 'TP ' + (s.ACADEMIC_YEAR || '2026/2027') + ' - ' + (s.SEMESTER || 'Ganjil');
+      const rawSem = (s.SEMESTER === undefined || s.SEMESTER === null) ? 'Ganjil' : String(s.SEMESTER).trim();
+      const showSem = rawSem !== '' && rawSem.toUpperCase() !== 'NONE';
+      const tp = 'TP ' + (s.ACADEMIC_YEAR || '2026/2027') + (showSem ? ' - ' + rawSem : '');
 
       document.getElementById('loginSchoolLogo').src = logo;
       document.getElementById('loginSchoolName').textContent = name;
@@ -3002,7 +3004,7 @@
       // Isi form pengaturan sekolah
       document.getElementById('setSchoolName').value = s.SCHOOL_NAME || '';
       document.getElementById('setAcademicYear').value = s.ACADEMIC_YEAR || '';
-      document.getElementById('setSemester').value = s.SEMESTER || 'Ganjil';
+      document.getElementById('setSemester').value = showSem ? rawSem : 'NONE';
       document.getElementById('setPrincipalName').value = s.PRINCIPAL_NAME || '';
       document.getElementById('setPrincipalNip').value = s.PRINCIPAL_NIP || '';
       document.getElementById('setSchoolLogoUrl').value = s.SCHOOL_LOGO || '';
@@ -7426,7 +7428,7 @@
             <div style="text-align:center; flex:1;">
               <div style="font-weight:800; font-size:12px;">KARTU PESERTA UJIAN CBT</div>
               <div style="font-weight:700; font-size:11px;">${escapeHtml(s.SCHOOL_NAME || '')}</div>
-              <div style="font-size:10px;">TP ${escapeHtml(s.ACADEMIC_YEAR || '')} - Semester ${escapeHtml(s.SEMESTER || '')}</div>
+              <div style="font-size:10px;">TP ${escapeHtml(s.ACADEMIC_YEAR || '')}${s.SEMESTER && String(s.SEMESTER).toUpperCase() !== 'NONE' ? ' - Semester ' + escapeHtml(s.SEMESTER) : ''}</div>
             </div>
           </div>
           <table style="width:100%; font-size:11.5px; line-height:1.55;">
@@ -7485,7 +7487,7 @@
         <div style="font-size:13px; line-height:1.75; text-align:justify; margin-top:12px;">
           <p style="margin-bottom:12px;">
             Pada hari ini, tanggal <strong>${escapeHtml(ex.ExamDate || '-')}</strong>, bertempat di <strong>${escapeHtml(s.SCHOOL_NAME || '-')}</strong> (${escapeHtml(room)}),
-            telah diselenggarakan Ujian Berbasis Komputer (CBT) Tahun Pelajaran <strong>${escapeHtml(s.ACADEMIC_YEAR || '-')}</strong> Semester <strong>${escapeHtml(s.SEMESTER || '-')}</strong> dengan rincian sebagai berikut:
+            telah diselenggarakan Ujian Berbasis Komputer (CBT) Tahun Pelajaran <strong>${escapeHtml(s.ACADEMIC_YEAR || '-')}</strong>${s.SEMESTER && String(s.SEMESTER).toUpperCase() !== 'NONE' ? ' Semester <strong>' + escapeHtml(s.SEMESTER) + '</strong>' : ''} dengan rincian sebagai berikut:
           </p>
           <table style="width:100%; border-collapse:collapse; font-size:12.5px; margin-bottom:16px;">
             <tr><td style="padding:6px; width:210px; border:1px solid #000;">Nama Ujian</td><td style="padding:6px; border:1px solid #000;"><strong>${escapeHtml(ex.ExamTitle)}</strong></td></tr>
@@ -8253,7 +8255,7 @@
         <div style="background:#fff; color:#000; padding:20px;">
           ${typeof renderDocumentLetterheadHtml === 'function' ? renderDocumentLetterheadHtml() : ''}
           <h3 style="text-align:center; margin:14px 0 4px; text-transform:uppercase;">${escapeHtml(title)}</h3>
-          <div style="text-align:center; font-size:13px; margin-bottom:16px;">Tahun Pelajaran ${escapeHtml(s.ACADEMIC_YEAR || '-')} — Semester ${escapeHtml(s.SEMESTER || '-')}</div>
+          <div style="text-align:center; font-size:13px; margin-bottom:16px;">Tahun Pelajaran ${escapeHtml(s.ACADEMIC_YEAR || '-')}${s.SEMESTER && String(s.SEMESTER).toUpperCase() !== 'NONE' ? ' — Semester ' + escapeHtml(s.SEMESTER) : ''}</div>
           <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
             <thead><tr style="background:#f1f5f9;">
               <th style="border:1px solid #000; padding:8px; width:40px;">No</th>
