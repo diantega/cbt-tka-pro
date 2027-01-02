@@ -3546,7 +3546,7 @@
       const c = STATE.master.classes.find(x => x.ClassID === classId) || {};
       const body = `
         <div class="form-group">
-          <label>Nama Kelas (Contoh: VII-A, X TKJ 1) *</label>
+          <label>Nama Kelas (Contoh: VI, IX-A) *</label>
           <input type="text" id="mdlClsName" class="form-control" value="${escapeHtml(c.ClassName || '')}" required>
         </div>
         <div class="form-group">
@@ -3554,10 +3554,6 @@
           <select id="mdlClsLevel" class="form-control">
             ${['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(lvl => `<option value="${lvl}" ${String(c.GradeLevel) === lvl ? 'selected' : ''}>Kelas ${lvl}</option>`).join('')}
           </select>
-        </div>
-        <div class="form-group">
-          <label>Nama Jurusan / Kompetensi Keahlian (Opsional — Khusus SMK)</label>
-          <input type="text" id="mdlClsMajor" class="form-control" value="${escapeHtml(c.Major || '')}" placeholder="Kosongkan jika bukan SMK (misal: Teknik Komputer dan Jaringan)">
         </div>
       `;
       const footer = `
