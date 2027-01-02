@@ -7130,8 +7130,8 @@
 
     function downloadClassExcelTemplate() {
       const ws = XLSX.utils.json_to_sheet([
-        { Nama_Kelas: 'VII-A', Tingkat: '7', Jurusan: '' },
-        { Nama_Kelas: 'X TKJ 1', Tingkat: '10', Jurusan: 'Teknik Komputer dan Jaringan' }
+        { Nama_Kelas: 'VI', Tingkat: '6' },
+        { Nama_Kelas: 'IX-A', Tingkat: '9' }
       ]);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, 'Template_Kelas');
