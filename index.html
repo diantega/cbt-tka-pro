@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>CBT Pro — — Sistem Ujian Berbasis Komputer</title>
+  <title>CBT Pro Asesmen— Sistem Ujian Berbasis Komputer</title>
   <!-- Google Fonts & FontAwesome Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -737,7 +737,7 @@
       line-height: 2.0 !important;
     }
 
-    /* Proteksi Anti-Curang CBT Pro v5.0 (Khusus Mode Ujian Siswa) */
+    /* Proteksi Anti-Curang CBT Pro (Khusus Mode Ujian Siswa) */
     body.exam-focus-mode {
       -webkit-user-select: none;
       user-select: none;
@@ -836,7 +836,7 @@
       body.printing-custom-area .card { border: none !important; padding: 0 !important; }
     }
 
-    /* ================= CBT PRO v6.0: DARK MODE, THEME, SPLIT LOGIN, SVG MATCHING, PRINT HUB, MOBILE TOPBAR ================= */
+    /* ================= CBT PRO ASESMEN: DARK MODE, THEME, SPLIT LOGIN, SVG MATCHING, PRINT HUB, MOBILE TOPBAR ================= */
     body.dark-mode {
       --bg-body: #0f172a;
       --bg-card: #1e293b;
@@ -1037,19 +1037,19 @@
             <circle cx="70" cy="136" r="7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
             <rect x="86" y="132" width="110" height="8" rx="4" fill="#94a3b8"/>
             <rect x="206" y="114" width="54" height="28" rx="8" style="fill:var(--primary);"/>
-            <text x="233" y="132" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold" font-family="sans-serif">CBT Pro</text>
+            <text x="233" y="132" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold" font-family="sans-serif">CBT 6.0</text>
             <rect x="112" y="184" width="96" height="10" rx="5" fill="#ffffff" fill-opacity="0.8"/>
           </svg>
-          <div style="font-size:22px; font-weight:800; letter-spacing:0.3px;">CBT Pro</div>
-          <div style="font-size:12px; opacity:0.9; margin-top:6px; max-width:300px; margin-inline:auto; line-height:1.5;">
-            Platform Asesmen Berbasis Komputer Modern, Aman, &amp; Terintegrasi untuk SD/MI, dan SMP/MTS.
+          <div style="font-size:22px; font-weight:800; letter-spacing:0.3px;">CBT Pro Asesmen</div>
+          <div style="font-size:13px; opacity:0.9; margin-top:6px; max-width:300px; margin-inline:auto; line-height:1.5;">
+            Platform Asesmen Berbasis Komputer Modern, Aman, &amp; Terintegrasi untuk SD, SMP, SMA, dan SMK.
           </div>
         </div>
       </div>
 
       <div class="login-right-panel">
         <img id="loginSchoolLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo Sekolah" class="login-logo">
-        <div id="loginSchoolName" class="login-title">CBT PRO PENDIDIKAN DASAR</div>
+        <div id="loginSchoolName" class="login-title">CBT PRO ASESMEN</div>
         <div id="loginSubtitle" class="login-subtitle">Sistem Ujian Berbasis Komputer Terintegrasi</div>
 
         <form id="loginForm" onsubmit="handleLoginSubmit(event)">
@@ -1067,7 +1067,7 @@
             </div>
           </div>
           <button type="submit" class="btn btn-primary btn-block" style="padding:12px; font-size:15px; margin-top:8px;">
-            <i class="fa-solid fa-right-to-bracket"></i> Login Aplikasi
+            <i class="fa-solid fa-right-to-bracket"></i> Masuk Aplikasi
           </button>
           <button type="button" class="btn btn-outline btn-block" style="padding:10px; font-size:14px; margin-top:8px;" onclick="openQrLoginModal()">
             <i class="fa-solid fa-qrcode"></i> Login dengan QR Code Kartu Siswa
@@ -1080,8 +1080,8 @@
         </div>
 
         <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
-          Gunakan akun Guru untuk mengelola ujian atau NISN/Username Siswa untuk mengikuti ujian.
-          <div style="margin-top:6px; font-weight:700; color:var(--primary);">CBT Pro Pendidikan Dasar</div>
+          Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
+          <div style="margin-top:6px; font-weight:700; color:var(--primary);">CBT Pro Asesmen &bull; Mode Supabase + GitHub Pages</div>
         </div>
       </div>
     </div>
@@ -1096,7 +1096,7 @@
       <div class="sidebar-brand">
         <img id="sidebarLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo">
         <div class="sidebar-brand-text">
-          <h2 id="sidebarSchoolName">CBT PRO</h2>
+          <h2 id="sidebarSchoolName">CBT PRO ASESMEN</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
         </div>
       </div>
@@ -1139,9 +1139,6 @@
         </button>
 
         <div class="nav-section-label">Pelaksanaan & Evaluasi</div>
-        <button class="nav-btn" data-tab="tabReleaseToken" onclick="switchTeacherTab('tabReleaseToken')">
-          <i class="fa-solid fa-key"></i> Rilis Token
-        </button>
         <button class="nav-btn" data-tab="tabExams" onclick="switchTeacherTab('tabExams')">
           <i class="fa-solid fa-laptop-file"></i> Manajemen Ujian
         </button>
@@ -1164,10 +1161,10 @@
 
       <div class="sidebar-footer">
         <div class="sidebar-version-box">
-          <i class="fa-solid fa-code-branch"></i> <strong>CBT Pro</strong>
+          <i class="fa-solid fa-code-branch"></i> <strong>CBT Pro Asesmen</strong> &bull; Supabase Cloud
         </div>
         <button class="btn btn-danger btn-block" onclick="handleLogout()">
-          <i class="fa-solid fa-power-off"></i> Logout Aplikasi
+          <i class="fa-solid fa-power-off"></i> Keluar Sesi
         </button>
       </div>
     </aside>
@@ -1180,7 +1177,7 @@
             <i class="fa-solid fa-bars"></i>
           </button>
           <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div>
-          <span class="app-version-pill">Pro</span>
+          <span class="app-version-pill">v6.0</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge" id="topbarTeacherName"><i class="fa-solid fa-user-shield"></i> Administrator</span>
@@ -1428,6 +1425,7 @@
                   <tr>
                     <th>Nama Kelas</th>
                     <th>Tingkat Kelas</th>
+                    <th>Jurusan (SMK)</th>
                     <th>Jumlah Siswa</th>
                     <th>Aksi</th>
                   </tr>
@@ -1601,7 +1599,7 @@
           <div class="page-header">
             <div class="page-title">
               <h1>Editor & Pengelolaan Butir Soal</h1>
-              <p>Mendukung Pilihan Ganda (PG), PG Kompleks (PGK), Menjodohkan, Benar/Salah, dan Essay (Koreksi Manual) beserta gambar &amp; Math Equation.</p>
+              <p>Mendukung Pilihan Ganda (PG), PG Kompleks (PGK), Menjodohkan, dan Benar/Salah beserta gambar &amp; Math Equation.</p>
             </div>
             <div style="display:flex; gap:10px;">
               <button class="btn btn-success" onclick="exportQuestionsToWord()">
@@ -1642,7 +1640,6 @@
                 <option value="PGK">Pilihan Ganda Kompleks (PGK)</option>
                 <option value="MENJODOHKAN">Menjodohkan</option>
                 <option value="BENAR_SALAH">Benar / Salah</option>
-                <option value="ESSAY">Essay / Uraian (Manual)</option>
               </select>
               <input type="text" id="filterQTopic" class="form-control" placeholder="Filter materi/topik..." oninput="loadFilteredQuestions()">
             </div>
@@ -1668,7 +1665,7 @@
           </div>
         </section>
 
-        <!-- ==================== TAB 9A: IMPOR SOAL DARI MICROSOFT WORD (.DOCX) ==================== -->
+        <!-- ==================== TAB 9: IMPOR SOAL DARI MICROSOFT WORD (.DOCX) ==================== -->
         <section id="tabWordImport" class="teacher-tab hidden">
           <div class="page-header">
             <div class="page-title">
@@ -1739,69 +1736,6 @@
             </div>
           </div>
         </section>
-
-        <!-- ==================== TAB 9B: RILIS TOKEN UJIAN ==================== -->
-        <section id="tabReleaseToken" class="teacher-tab hidden">
-          <div class="page-header">
-            <div class="page-title">
-              <h1>Rilis Token Ujian</h1>
-              <p>Kelola dan aktifkan token keamanan ujian secara terpusat (rotasi otomatis setiap 5 menit).</p>
-            </div>
-            <div style="display:flex; gap:10px;">
-              <button class="btn btn-outline" onclick="refreshReleaseTokenView()">
-                <i class="fa-solid fa-arrows-rotate"></i> Segarkan Status
-              </button>
-            </div>
-          </div>
-
-          <div class="card" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:16px; padding:32px 20px; background:linear-gradient(135deg,#eff6ff,#ffffff); border-color:#bfdbfe;">
-          <div style="display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px;">
-            <span style="font-weight:800; color:var(--primary-dark); font-size:16px; letter-spacing:0.5px;">
-              <i class="fa-solid fa-key"></i> STATUS TOKEN UJIAN SAAT INI
-            </span>
-            <span id="monTokenStatusBadge" class="badge badge-gray">NONAKTIF</span>
-          </div>
-
-          <div id="monTokenCodeDisplay" style="font-family:monospace; font-size:40px; font-weight:800; letter-spacing:10px; padding:12px 32px 12px 42px; color:var(--primary-dark); background:#fff; border:2.5px dashed var(--primary); border-radius:14px; display:inline-flex; align-items:center; justify-content:center; min-width:240px;">
-            OFF
-          </div>
-        
-          <div id="monTokenCountdownText" style="font-size:13.5px; color:var(--text-muted);">
-            Token tidak aktif (siswa langsung masuk ujian tanpa token)
-          </div>
-        
-          <div class="admin-only-action" style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:4px;">
-            <button id="btnToggleTokenActive" class="btn btn-primary" onclick="handleToggleGlobalToken()">
-              <i class="fa-solid fa-power-off"></i> Aktifkan Token
-            </button>
-            <button id="btnRotateTokenNow" class="btn btn-outline hidden" onclick="handleForceRotateToken()">
-              <i class="fa-solid fa-rotate"></i> Ganti Token Sekarang
-            </button>
-          </div>
-        </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-laptop-file" style="color:var(--primary);"></i> Daftar Ujian Aktif Penerima Token</div>
-            </div>
-            <div class="table-responsive">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Nama Ujian</th>
-                    <th>Mata Pelajaran</th>
-                    <th>Jadwal</th>
-                    <th>Token Terpasang</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody id="releaseTokenExamsTableBody">
-                  <tr><td colspan="5" style="text-align:center; padding:20px;">Belum ada ujian berstatus Aktif.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
         <!-- ==================== TAB 10: MANAJEMEN UJIAN ==================== -->
         <section id="tabExams" class="teacher-tab hidden">
           <div class="page-header">
@@ -1848,9 +1782,6 @@
               <p>Rekapitulasi nilai peserta, statistik ketuntasan kelas, rincian jawaban per siswa, serta ekspor Excel dan Cetak PDF.</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <button class="btn btn-primary" onclick="openAllEssayAnswersModal()">
-                <i class="fa-solid fa-file-pen"></i> Lihat Jawaban Essay Siswa
-              </button>
               <button class="btn btn-success" onclick="exportResultsToExcel()">
                 <i class="fa-solid fa-file-excel"></i> Ekspor Hasil ke Excel
               </button>
@@ -2087,8 +2018,8 @@
         <section id="tabMonitoring" class="teacher-tab hidden">
           <div class="page-header">
             <div class="page-title">
-              <h1>Monitoring Ujian, Reset Login</h1>
-              <p>Kelola mode keamanan browser/Exambro, pantau pelanggaran, dan reset login peserta.</p>
+              <h1>Monitoring Ujian, Token & Reset Login</h1>
+              <p>Kelola token ujian (rotasi otomatis 5 menit), mode keamanan browser/Exambro, pantau pelanggaran, dan reset login peserta.</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button class="btn btn-primary" onclick="loadMonitoringData()">
@@ -2105,18 +2036,41 @@
             </div>
           </div>
 
-            <div class="card" style="margin-bottom:16px; background:#f8fafc; text-align:center;">
-            <div style="display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-              <div style="font-weight:800; color:var(--text-main);"><i class="fa-solid fa-shield-halved"></i> Keamanan Browser CBT (Mode Exambro)</div>
-              <span id="monSecurityStatusBadge" class="badge badge-green">AKTIF (Browser Biasa)</span>
+          <div class="form-grid" style="margin-bottom:18px;">
+            <div class="card" style="margin-bottom:0; background:linear-gradient(135deg,#eff6ff,#ffffff); border-color:#bfdbfe;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                <div style="font-weight:800; color:var(--primary-dark);"><i class="fa-solid fa-key"></i> Token Ujian (Rotasi 5 Menit)</div>
+                <span id="monTokenStatusBadge" class="badge badge-gray">NONAKTIF</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+                <div id="monTokenCodeDisplay" style="font-family:monospace; font-size:28px; font-weight:800; letter-spacing:5px; color:var(--primary-dark); background:#fff; padding:6px 16px; border:2px dashed var(--primary); border-radius:10px;">------</div>
+                <div style="font-size:12.5px; color:var(--text-muted);">
+                  <div id="monTokenCountdownText">Token tidak aktif (siswa masuk tanpa token)</div>
+                </div>
+              </div>
+              <div class="admin-only-action" style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button id="btnToggleTokenActive" class="btn btn-primary btn-sm" onclick="handleToggleGlobalToken()">
+                  <i class="fa-solid fa-power-off"></i> Aktifkan Token
+                </button>
+                <button id="btnRotateTokenNow" class="btn btn-outline btn-sm hidden" onclick="handleForceRotateToken()">
+                  <i class="fa-solid fa-rotate"></i> Ganti Token Sekarang
+                </button>
+              </div>
             </div>
-            <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
-              Nonaktifkan keamanan browser jika siswa mengerjakan menggunakan aplikasi <strong>Exambro</strong> agar tidak terjadi bentrok deteksi fullscreen/fokus.
-            </p>
-            <div class="admin-only-action" style="display:flex; justify-content:center;">
-              <button id="btnToggleSecurityMode" class="btn btn-warning btn-sm" onclick="handleToggleSecurityMode()">
-                <i class="fa-solid fa-mobile-screen-button"></i> Nonaktifkan Keamanan (Pakai Exambro)
-              </button>
+
+            <div class="card" style="margin-bottom:0; background:#f8fafc;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                <div style="font-weight:800; color:var(--text-main);"><i class="fa-solid fa-shield-halved"></i> Keamanan Browser CBT (Mode Exambro)</div>
+                <span id="monSecurityStatusBadge" class="badge badge-green">AKTIF (Browser Biasa)</span>
+              </div>
+              <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
+                Nonaktifkan keamanan browser jika siswa mengerjakan menggunakan aplikasi <strong>Exambro</strong> agar tidak terjadi bentrok deteksi fullscreen/fokus.
+              </p>
+              <div class="admin-only-action">
+                <button id="btnToggleSecurityMode" class="btn btn-warning btn-sm" onclick="handleToggleSecurityMode()">
+                  <i class="fa-solid fa-mobile-screen-button"></i> Nonaktifkan Keamanan (Pakai Exambro)
+                </button>
+              </div>
             </div>
           </div>
 
@@ -2354,8 +2308,8 @@
       <div style="display:flex; align-items:center; gap:12px;">
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; border-radius:8px; background:#fff; padding:3px;">
         <div>
-          <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT PRO SEKOLAH</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:rgba(255,255,255,0.82);">Portal Peserta Ujian &bull; CBT Pro</div>
+          <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT PRO ASESMEN</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:rgba(255,255,255,0.82);">Portal Peserta Ujian &bull; CBT Pro Asesmen</div>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:12px;">
@@ -2364,7 +2318,7 @@
           <i class="fa-solid fa-rotate"></i>
         </button>
         <button class="btn btn-danger btn-sm" onclick="handleLogout()">
-          <i class="fa-solid fa-power-off"></i> Logout
+          <i class="fa-solid fa-power-off"></i> Keluar
         </button>
       </div>
     </header>
@@ -2652,8 +2606,8 @@
 
     /* ================= KONFIGURASI SUPABASE (WAJIB DIISI SEBELUM UPLOAD KE GITHUB) ================= */
     const SUPABASE_CONFIG = {
-      url: 'https://jqvpvngngthovofdxqbg.supabase.co',      // Ganti dengan Project URL Supabase Anda
-      anonKey: 'sb_publishable_y9spu187ZwXe8pEdoYCCyw_Fnlyyj-6',       // Ganti dengan anon public key Supabase Anda
+      url: 'https://PROYEK_ANDA.supabase.co',      // Ganti dengan Project URL Supabase Anda
+      anonKey: 'GANTI_ANON_PUBLIC_KEY_ANDA',       // Ganti dengan anon public key Supabase Anda
       bucket: 'cbt-assets'
     };
 
@@ -2718,32 +2672,25 @@
     /* --- GENERATOR TEMPLATE WORD (.DOCX) CLIENT-SIDE (JSZIP) --- */
     async function generateOfficialWordTemplateClient() {
       const lines = [
-        'TEMPLATE RESMI IMPOR SOAL CBT PRO (MENDUKUNG GAMBAR & MATH EQUATION)',
+        'TEMPLATE RESMI IMPOR SOAL CBT PRO ASESMEN (MENDUKUNG GAMBAR & MATH EQUATION)',
         'Petunjuk Penggunaan:',
         '1. Pisahkan setiap nomor soal dengan penanda [SOAL].',
         '2. Sisipkan gambar langsung di bawah baris soal atau opsi jawaban.',
         '3. Anda dapat menulis rumus menggunakan Equation bawaan Word atau LaTeX.',
         '--------------------------------------------------------------------------------',
-        '[SOAL]', 'NO: 1', 'JENIS: PG', 'BOBOT: 2', 'KESULITAN: Mudah',
+        '[SOAL]', 'NO: 1', 'JENIS: PG', 'BOBOT: 1',
         'SOAL: Zat hijau daun yang berfungsi menyerap cahaya matahari pada proses fotosintesis disebut...',
-        'A. Stomata', 'B. Klorofil', 'C. Kambium', 'D. Xilem', 'KUNCI: B',
-        'PEMBAHASAN: Klorofil adalah pigmen hijau penyerap energi cahaya.', '',
-        '[SOAL]', 'NO: 2', 'JENIS: PGK', 'BOBOT: 3', 'KESULITAN: Sedang',
+        'A. Stomata', 'B. Klorofil', 'C. Kambium', 'D. Xilem', 'KUNCI: B', '',
+        '[SOAL]', 'NO: 2', 'JENIS: PGK', 'BOBOT: 1',
         'SOAL: Manakah yang termasuk perangkat keluaran (Output Device)? (Pilih lebih dari satu)',
-        'A. Monitor', 'B. Speaker', 'C. Keyboard', 'D. Printer', 'KUNCI: A, B, D',
-        'PEMBAHASAN: Monitor, Speaker, dan Printer menghasilkan keluaran.', '',
-        '[SOAL]', 'NO: 3', 'JENIS: MENJODOHKAN', 'BOBOT: 4', 'KESULITAN: Sedang',
+        'A. Monitor', 'B. Speaker', 'C. Keyboard', 'D. Printer', 'KUNCI: A, B, D', '',
+        '[SOAL]', 'NO: 3', 'JENIS: MENJODOHKAN', 'BOBOT: 1',
         'SOAL: Pasangkan besaran pokok berikut dengan satuan SI yang tepat!',
-        'PASANGAN_1: Panjang => Meter (m)', 'PASANGAN_2: Massa => Kilogram (kg)', 'PASANGAN_3: Suhu => Kelvin (K)',
-        'PEMBAHASAN: Satuan SI standar.', '',
-        '[SOAL]', 'NO: 4', 'JENIS: BENAR_SALAH', 'BOBOT: 3', 'KESULITAN: Sukar',
+        'PASANGAN_1: Panjang => Meter (m)', 'PASANGAN_2: Massa => Kilogram (kg)', 'PASANGAN_3: Suhu => Kelvin (K)', '',
+        '[SOAL]', 'NO: 4', 'JENIS: BENAR_SALAH', 'BOBOT: 1',
         'SOAL: Tentukan apakah pernyataan berikut BENAR atau SALAH!',
         'PERNYATAAN_1: Bumi mengelilingi matahari dalam ~365,25 hari. => BENAR',
-        'PERNYATAAN_2: Planet terdekat dari matahari adalah Venus. => SALAH',
-        'PEMBAHASAN: Planet terdekat adalah Merkurius.', '',
-        '[SOAL]', 'NO: 5', 'JENIS: ESSAY', 'BOBOT: 10', 'KESULITAN: Sedang',
-        'SOAL: Jelaskan perbedaan besaran pokok dan besaran turunan beserta contohnya!',
-        'PEMBAHASAN: Koreksi manual oleh guru.'
+        'PERNYATAAN_2: Planet terdekat dari matahari adalah Venus. => SALAH'
       ];
       const escXml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       const bodyXml = lines.map(l => '<w:p><w:r><w:t xml:space="preserve">' + escXml(l) + '</w:t></w:r></w:p>').join('');
@@ -2888,17 +2835,14 @@
           if ((m = txt.match(/^JENIS\s*:\s*(.+)/i))) {
             const rt = m[1].trim().toUpperCase();
             if (rt === 'PG' || rt === 'PILIHAN GANDA') item.QuestionType = 'PG';
-            else if (rt === 'PGK' || rt === 'PILIHAN GANDA KOMPLEKS') item.QuestionType = 'PGK';
+            else if (rt === 'PGK' || rt === 'PILIHAN GANDA KOMPLEKS' || rt === 'COMPLEX') item.QuestionType = 'PGK';
             else if (rt === 'MENJODOHKAN') item.QuestionType = 'MENJODOHKAN';
             else if (['BENAR_SALAH','BENAR/SALAH','BS'].includes(rt)) item.QuestionType = 'BENAR_SALAH';
-            else if (['ESSAY','ESAI','URAIAN','ISIAN'].includes(rt)) item.QuestionType = 'ESSAY';
-            else { item.QuestionType = rt; item.errors.push(`Jenis soal "${rt}" tidak dikenali.`); }
+            else { item.QuestionType = rt; item.errors.push(`Jenis soal "${rt}" tidak didukung (hanya PG, PGK, Menjodohkan, Benar/Salah).`); }
             continue;
           }
-          if ((m = txt.match(/^BOBOT\s*:\s*(.+)/i))) { item.Weight = parseFloat(m[1]) || 1; continue; }
-          if ((m = txt.match(/^KESULITAN\s*:\s*(.+)/i))) { item.Difficulty = m[1].trim() || 'Sedang'; continue; }
+          if ((m = txt.match(/^BOBOT\s*:\s*(.+)/i))) { item.Weight = 1; continue; } // Selalu paksa bobot 1
           if ((m = txt.match(/^KUNCI\s*:\s*(.+)/i))) { item.AnswerKeyRaw = m[1].trim(); active = 'KEY'; continue; }
-          if ((m = txt.match(/^PEMBAHASAN\s*:\s*(.*)/i))) { item.Discussion = m[1].trim(); active = 'DISCUSSION'; continue; }
           if (/^(SOAL|PERTANYAAN|PETUNJUK)\s*:/i.test(txt)) {
             item.QuestionText = txt.replace(/^(SOAL|PERTANYAAN|PETUNJUK)\s*:\s*/i, '').trim();
             if (imgs[0] && !item.QuestionImageURL) item.QuestionImageURL = imgs[0];
@@ -2939,9 +2883,6 @@
           const ks = item.AnswerKeyRaw.toUpperCase().split(/[\s,;]+/).filter(Boolean);
           item.Options.forEach(o => { o.IsCorrect = ks.includes(o.OptionLabel); });
           if (!item.Options.some(o => o.IsCorrect)) item.errors.push('Kunci PGK belum ditentukan.');
-        } else if (item.QuestionType === 'ESSAY') {
-          item.Options = []; item.AnswerKeyRaw = 'KOREKSI_MANUAL';
-          if (!item.QuestionText && !item.QuestionImageURL) item.errors.push('Teks soal Essay kosong.');
         }
         item.isValid = item.errors.length === 0;
         return item;
@@ -3041,7 +2982,7 @@
 
     function applySchoolBranding() {
       const s = STATE.settings || {};
-      const name = s.SCHOOL_NAME || 'SD NEGERI CONTOH';
+      const name = s.SCHOOL_NAME || 'SMP NEGERI UNGGULAN NUSANTARA';
       const logo = s.SCHOOL_LOGO || 'https://cdn-icons-png.flaticon.com/512/3135/3135755.png';
       const tp = 'TP ' + (s.ACADEMIC_YEAR || '2026/2027') + ' - ' + (s.SEMESTER || 'Ganjil');
 
@@ -3145,7 +3086,7 @@
         document.querySelectorAll('.sidebar-nav .nav-btn').forEach(btn => {
           const t = btn.getAttribute('data-tab');
           if (isProctor) {
-            btn.classList.toggle('hidden', t !== 'tabMonitoring' && t !== 'tabReleaseToken');
+            btn.classList.toggle('hidden', t !== 'tabMonitoring');
           } else {
             btn.classList.toggle('hidden', !isAdmin && adminOnlyTabs.includes(t));
           }
@@ -3185,12 +3126,10 @@
 
       document.getElementById('teacherSidebar').classList.remove('open');
 
-     if (tabId === 'tabQuestions') {
+      if (tabId === 'tabQuestions') {
         loadFilteredQuestions();
       } else if (tabId === 'tabMonitoring') {
         loadMonitoringData();
-      } else if (tabId === 'tabReleaseToken') {
-        refreshReleaseTokenView();
       }
     }
 
@@ -3605,14 +3544,18 @@
       const c = STATE.master.classes.find(x => x.ClassID === classId) || {};
       const body = `
         <div class="form-group">
-          <label>Nama Kelas (Contoh: I-A, IX-A) *</label>
+          <label>Nama Kelas (Contoh: VII-A, X TKJ 1) *</label>
           <input type="text" id="mdlClsName" class="form-control" value="${escapeHtml(c.ClassName || '')}" required>
         </div>
         <div class="form-group">
           <label>Tingkat Kelas *</label>
           <select id="mdlClsLevel" class="form-control">
-            ${['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(lvl => `<option value="${lvl}" ${String(c.GradeLevel) === lvl ? 'selected' : ''}>Kelas ${lvl}</option>`).join('')}
+            ${['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'].map(lvl => `<option value="${lvl}" ${String(c.GradeLevel) === lvl ? 'selected' : ''}>Kelas ${lvl}</option>`).join('')}
           </select>
+        </div>
+        <div class="form-group">
+          <label>Nama Jurusan / Kompetensi Keahlian (Opsional — Khusus SMK)</label>
+          <input type="text" id="mdlClsMajor" class="form-control" value="${escapeHtml(c.Major || '')}" placeholder="Kosongkan jika bukan SMK (misal: Teknik Komputer dan Jaringan)">
         </div>
       `;
       const footer = `
@@ -3737,11 +3680,11 @@
             <select id="mdlStdClass" class="form-control">${clsOptions}</select>
           </div>
           <div class="form-group">
-            <label>Username Login (Default = NISN)</label>
-            <input type="text" id="mdlStdUser" class="form-control" value="${escapeHtml(s.Username || '')}" placeholder="Otomatis mengikuti NISN jika kosong">
+            <label>Username Login (Default = NIS)</label>
+            <input type="text" id="mdlStdUser" class="form-control" value="${escapeHtml(s.Username || '')}" placeholder="Otomatis mengikuti NIS jika kosong">
           </div>
           <div class="form-group">
-            <label>Password ${studentId ? '(Kosongkan jika tetap)' : '(Default = NISN jika kosong)'}</label>
+            <label>Password ${studentId ? '(Kosongkan jika tetap)' : '(Default = NIS jika kosong)'}</label>
             <input type="password" id="mdlStdPass" class="form-control" placeholder="${studentId ? 'Kosongkan jika tidak diubah' : 'Default sama dengan NIS'}">
           </div>
         </div>
@@ -3982,7 +3925,7 @@
             </td>
             <td><span class="badge badge-green">${escapeHtml(keyDisplay)}</span></td>
             <td>
-              <div>Skor Maksimal: <strong>${q.QuestionType === 'ESSAY' ? 'Manual' : q.Weight}</strong></div>
+              <div>Skor Maksimal: <strong>${q.Weight}</strong></div>
               <div style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(q.Difficulty)}</div>
             </td>
             <td>
@@ -4050,13 +3993,13 @@
               <option value="PGK" ${q.QuestionType === 'PGK' ? 'selected' : ''}>Pilihan Ganda Kompleks (PGK - Lebih dari 1 Benar)</option>
               <option value="MENJODOHKAN" ${q.QuestionType === 'MENJODOHKAN' ? 'selected' : ''}>Menjodohkan (Pasangan Pernyataan & Jawaban)</option>
               <option value="BENAR_SALAH" ${q.QuestionType === 'BENAR_SALAH' ? 'selected' : ''}>Benar atau Salah (Multi Pernyataan)</option>
-              <option value="ESSAY" ${q.QuestionType === 'ESSAY' ? 'selected' : ''}>Essay / Uraian (Tidak Diperiksa Otomatis)</option>
             </select>
           </div>
           <div class="form-group ${(q.QuestionType === 'PG' || q.QuestionType === 'PGK') ? '' : 'hidden'}" id="mdlQOptionCountWrap">
             <label>Mode Jumlah Opsi (PG / PGK)</label>
             <select id="mdlQOptionCount" class="form-control" onchange="handleEditorOptionCountChange()">
               <option value="4" ${initOptCount === 4 ? 'selected' : ''}>4 Opsi (A, B, C, D — SD/SMP)</option>
+              <option value="5" ${initOptCount === 5 ? 'selected' : ''}>5 Opsi (A, B, C, D, E — SMA/SMK)</option>
             </select>
           </div>
           <div class="form-group">
@@ -4068,8 +4011,8 @@
             </select>
           </div>
           <div class="form-group">
-            <label>Skor Maksimal Soal *</label>
-            <input type="number" step="0.5" min="0.5" id="mdlQWeight" class="form-control" value="${q.Weight || 1}">
+            <label>Skor Maksimal Soal (Wajib 1)</label>
+            <input type="number" id="mdlQWeight" class="form-control" value="1" readonly style="background:#f1f5f9; cursor:not-allowed;">
           </div>
         </div>
 
@@ -4122,7 +4065,7 @@
           </div>
         </div>
 
-        <div id="mdlOptionsCard" class="card ${q.QuestionType === 'ESSAY' ? 'hidden' : ''}" style="padding:16px; background:#f8fafc;">
+        <div id="mdlOptionsCard" class="card" style="padding:16px; background:#f8fafc;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
             <strong id="mdlOptionsHeaderTitle">Daftar Pilihan Jawaban & Kunci</strong>
             <button type="button" class="btn btn-outline btn-sm" onclick="addEditorOptionRow()">
@@ -4130,10 +4073,6 @@
             </button>
           </div>
           <div id="mdlOptionsContainer"></div>
-        </div>
-
-        <div id="mdlEssayInfoBox" class="card ${q.QuestionType === 'ESSAY' ? '' : 'hidden'}" style="padding:14px; background:#fefce8; border:1px solid #fde047; color:#854d0e; font-size:13px;">
-          <i class="fa-solid fa-pen-nib"></i> <strong>Mode Soal Essay / Uraian:</strong> Soal ini tidak diperiksa secara otomatis oleh sistem. Siswa akan mengetik jawaban uraian secara bebas, dan seluruh jawaban siswa dapat dibaca maupun diekspor oleh Guru di menu <strong>Laporan Hasil Ujian</strong>.
         </div>
 
         <div class="card" style="background:#f0f9ff; border:1px solid #bae6fd; padding:14px; margin-bottom:16px;">
@@ -4165,8 +4104,10 @@
       renderEditorOptionsRows();
     }
 
-    function handleEditorOptionCountChange(skipRender) {
-      if (typeof syncEditorDOMToOptionsState === 'function') syncEditorDOMToOptionsState();
+    function handleEditorOptionCountChange(skipRender, skipSync) {
+      if (!skipSync && typeof syncEditorDOMToOptionsState === 'function') {
+        syncEditorDOMToOptionsState();
+      }
       const sel = document.getElementById('mdlQOptionCount');
       const targetCnt = sel ? (parseInt(sel.value, 10) === 5 ? 5 : 4) : 4;
       const cur = Array.isArray(window._editorCurrentOptions) ? window._editorCurrentOptions : [];
@@ -4179,7 +4120,7 @@
         }
       }
       localStorage.setItem('CBT_PRO_PG_OPT_COUNT', String(targetCnt));
-      const labels = targetCnt === 4 ? ['A', 'B', 'C', 'D'] : ['A', 'B', 'C', 'D', 'E'];
+      const labels = targetCnt === 5 ? ['A', 'B', 'C', 'D', 'E'] : ['A', 'B', 'C', 'D'];
       const next = labels.map((lbl, idx) => {
         if (cur[idx]) return Object.assign({}, cur[idx], { OptionLabel: lbl });
         return { OptionLabel: lbl, OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'FALSE' };
@@ -4192,26 +4133,21 @@
     function handleEditorQuestionTypeChange() {
       const qType = document.getElementById('mdlQType').value;
       document.getElementById('mdlScoringModeWrap').classList.toggle('hidden', qType !== 'PGK');
-      const optCard = document.getElementById('mdlOptionsCard');
-      const essayBox = document.getElementById('mdlEssayInfoBox');
-      if (optCard) optCard.classList.toggle('hidden', qType === 'ESSAY');
-      if (essayBox) essayBox.classList.toggle('hidden', qType !== 'ESSAY');
-      if (qType === 'ESSAY') {
-        window._editorCurrentOptions = [];
-        renderEditorOptionsRows();
-        return;
-      }
       const optCntWrap = document.getElementById('mdlQOptionCountWrap');
       if (optCntWrap) optCntWrap.classList.toggle('hidden', qType !== 'PG' && qType !== 'PGK');
+
       if (qType === 'PG' || qType === 'PGK') {
-        const targetCnt = document.getElementById('mdlQOptionCount') ? (parseInt(document.getElementById('mdlQOptionCount').value, 10) || 4) : 4;
-        const labels = targetCnt === 4 ? ['A', 'B', 'C', 'D'] : ['A', 'B', 'C', 'D', 'E'];
-        if (window._editorCurrentOptions.length < 4) {
+        const targetCnt = document.getElementById('mdlQOptionCount')
+          ? (parseInt(document.getElementById('mdlQOptionCount').value, 10) || 4)
+          : 4;
+        const labels = targetCnt === 5 ? ['A', 'B', 'C', 'D', 'E'] : ['A', 'B', 'C', 'D'];
+        if (!Array.isArray(window._editorCurrentOptions) || window._editorCurrentOptions.length < 4) {
           window._editorCurrentOptions = labels.map((lbl, i) => ({
             OptionLabel: lbl, OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: i === 0 ? 'TRUE' : 'FALSE'
           }));
         } else {
-          handleEditorOptionCountChange(false);
+          // skipSync = true agar tidak membaca DOM lama yang sudah beda tipe input
+          handleEditorOptionCountChange(false, true);
           return;
         }
       } else if (qType === 'MENJODOHKAN') {
@@ -4323,11 +4259,6 @@
     function renderEditorOptionsRows() {
       const qType = document.getElementById('mdlQType').value;
       const container = document.getElementById('mdlOptionsContainer');
-      if (qType === 'ESSAY') {
-        if (container) container.innerHTML = '';
-        updateRealtimeQuestionPreview();
-        return;
-      }
       const opts = window._editorCurrentOptions || [];
 
       container.innerHTML = opts.map((o, idx) => {
@@ -4393,7 +4324,7 @@
       const optRows = document.querySelectorAll('.editor-opt-row');
       const finalOptions = [];
 
-      if (qType !== 'ESSAY') for (let i = 0; i < window._editorCurrentOptions.length; i++) {
+      for (let i = 0; i < window._editorCurrentOptions.length; i++) {
         const opt = { ...window._editorCurrentOptions[i] };
         opt.OptionImageURL = opt.OptionImageURL || '';
         opt.IsCorrect = opt.IsCorrect === 'TRUE' || opt.IsCorrect === true;
@@ -4415,13 +4346,13 @@
         QuestionID: questionId,
         BankID: document.getElementById('mdlQBank').value,
         QuestionType: qType,
-        Difficulty: document.getElementById('mdlQDifficulty').value,
-        Weight: parseFloat(document.getElementById('mdlQWeight').value) || 1,
+        Difficulty: document.getElementById('mdlQDifficulty') ? document.getElementById('mdlQDifficulty').value : 'Sedang',
+        Weight: 1, // Semua soal wajib bobot 1
         ScoringMode: document.getElementById('mdlQScoringMode').value,
         QuestionText: document.getElementById('mdlQText').value.trim(),
         QuestionImageURL: document.getElementById('mdlQImageUrl').value.trim(),
         ImagePosition: document.getElementById('mdlQImagePosition') ? document.getElementById('mdlQImagePosition').value : 'bottom',
-        Discussion: document.getElementById('mdlQDiscussion').value.trim(),
+        Discussion: document.getElementById('mdlQDiscussion') ? document.getElementById('mdlQDiscussion').value.trim() : '',
         Options: finalOptions
       };
 
@@ -4553,9 +4484,7 @@
           ? `<img src="${escapeHtml(q.QuestionImageURL)}" style="max-height:85px; border-radius:6px; margin-top:6px; border:1px solid var(--border); display:block;">`
           : '';
 
-        const optsHtml = q.QuestionType === 'ESSAY'
-          ? '<span class="badge badge-yellow">Soal Uraian (Jawaban Teks Bebas - Koreksi Manual)</span>'
-          : (q.Options || []).map(o => {
+          const optsHtml = (q.Options || []).map(o => {
           const oImg = o.OptionImageURL
             ? `<br><img src="${escapeHtml(o.OptionImageURL)}" style="max-height:55px; border-radius:4px; margin-top:4px;">`
             : '';
@@ -4629,7 +4558,6 @@
               <option value="PGK" ${q.QuestionType === 'PGK' ? 'selected' : ''}>PGK</option>
               <option value="MENJODOHKAN" ${q.QuestionType === 'MENJODOHKAN' ? 'selected' : ''}>MENJODOHKAN</option>
               <option value="BENAR_SALAH" ${q.QuestionType === 'BENAR_SALAH' ? 'selected' : ''}>BENAR_SALAH</option>
-              <option value="ESSAY" ${q.QuestionType === 'ESSAY' ? 'selected' : ''}>ESSAY</option>
             </select>
           </div>
           <div class="form-group">
@@ -4658,6 +4586,7 @@
       q.QuestionType = document.getElementById('fixWType').value;
       q.AnswerKeyRaw = document.getElementById('fixWKey').value.trim().toUpperCase();
       q.QuestionText = document.getElementById('fixWText').value.trim();
+      q.Weight = 1;
 
       const rawLines = document.getElementById('fixWOpts').value.split('\n').map(s => s.trim()).filter(Boolean);
       const oldImgs = {};
@@ -4692,8 +4621,7 @@
         }
       });
 
-      q.Options = q.QuestionType === 'ESSAY' ? [] : newOpts;
-      if (q.QuestionType === 'ESSAY') q.AnswerKeyRaw = 'KOREKSI_MANUAL';
+      q.Options = newOpts;
       q.errors = [];
       if (!q.QuestionText && !q.QuestionImageURL) q.errors.push('Teks soal kosong.');
       if ((q.QuestionType === 'PG' || q.QuestionType === 'PGK') && !q.Options.some(o => o.IsCorrect)) {
@@ -4824,7 +4752,7 @@
             </td>
             <td><code style="font-weight:800; color:var(--primary-dark);">${escapeHtml(ex.Token || '-')}</code></td>
             <td style="font-size:12px;">
-              <div>KKM: <strong>${ex.KKM || 75}</strong> | Maks. Non-Essay: <strong>${(ex.MaxNonEssayScore !== undefined && ex.MaxNonEssayScore !== null && ex.MaxNonEssayScore !== '') ? ex.MaxNonEssayScore : 100}</strong></div>
+              <div>KKM: <strong>${ex.KKM || 75}</strong></div>
               <div>Nilai: ${String(ex.ShowScore).toUpperCase() === 'TRUE' ? 'Tampil' : 'Sembunyi'}</div>
               <div>Anti-Curang: <strong>${(parseInt(ex.MaxCheatViolations, 10) || 0) > 0 ? 'Stop ' + ex.MaxCheatViolations + 'x' : 'Peringatan'}</strong></div>
               ${(parseInt(ex.MinSubmitMinutes, 10) || 0) > 0 ? '<div>Min. Selesai: <strong>' + ex.MinSubmitMinutes + ' Menit</strong></div>' : ''}
@@ -4974,10 +4902,6 @@
             <input type="number" id="mdlExKKM" class="form-control" value="${ex.KKM || 75}" min="0" max="100">
           </div>
           <div class="form-group">
-            <label>Nilai Maksimal Soal Non-Essay (Skala 1-100)</label>
-            <input type="number" step="0.5" id="mdlExMaxNonEssay" class="form-control" value="${(ex.MaxNonEssayScore !== undefined && ex.MaxNonEssayScore !== null && ex.MaxNonEssayScore !== '') ? ex.MaxNonEssayScore : 100}" min="1" max="100" title="Nilai maksimal total seluruh soal selain Essay (PG, PGK, Menjodohkan, B/S).">
-          </div>
-          <div class="form-group">
             <label>Batas Maks. Kecurangan (0 = Hanya Peringatan)</label>
             <input type="number" id="mdlExMaxCheat" class="form-control" value="${ex.MaxCheatViolations || 0}" min="0" max="50" title="Jika > 0, ujian otomatis dihentikan & dikumpulkan saat siswa mencapai batas pelanggaran pindah tab">
           </div>
@@ -5086,7 +5010,7 @@
         MaxCheatViolations: parseInt(document.getElementById('mdlExMaxCheat').value, 10) || 0,
         RequireCamera: document.getElementById('mdlExRequireCamera') ? document.getElementById('mdlExRequireCamera').value : 'FALSE',
         MinSubmitMinutes: parseInt(document.getElementById('mdlExMinSubmit').value, 10) || 0,
-        MaxNonEssayScore: parseFloat(document.getElementById('mdlExMaxNonEssay').value) || 100,
+        MaxNonEssayScore: 100,
         KKM: parseFloat(document.getElementById('mdlExKKM').value) || 75,
         RandomizeQuestions: document.getElementById('mdlExRandQ').checked,
         RandomizeOptions: document.getElementById('mdlExRandOpt').checked,
@@ -5186,7 +5110,7 @@
       if (anlTch) anlTch.textContent = ex.TeacherName || (STATE.session ? STATE.session.FullName : '-');
       toggleReportSignatures();
       document.getElementById('printExamTitleResults').textContent =
-        `LAPORAN HASIL UJIAN: ${ex.ExamTitle}${clsFilterVal ? ' | KELAS: ' + clsFilterVal : ''} | MATA PELAJARAN: ${ex.SubjectName} | KKM: ${ex.KKM} | MAKS. NON-ESSAY: ${(ex.MaxNonEssayScore !== undefined && ex.MaxNonEssayScore !== null && ex.MaxNonEssayScore !== '') ? ex.MaxNonEssayScore : 100}`;
+        `LAPORAN HASIL UJIAN: ${ex.ExamTitle}${clsFilterVal ? ' | KELAS: ' + clsFilterVal : ''} | MATA PELAJARAN: ${ex.SubjectName} | KKM: ${ex.KKM}`;
       const pPrinc = document.getElementById('printRepPrincipalName');
       const pNip = document.getElementById('printRepPrincipalNip');
       const pTch = document.getElementById('printRepTeacherName');
@@ -5437,15 +5361,14 @@
       const rowsHtml = (res.details || []).map(d => {
         const stuAnsStr = typeof d.StudentAnswer === 'object' ? JSON.stringify(d.StudentAnswer) : String(d.StudentAnswer || '-');
         const keyStr = typeof d.AnswerKey === 'object' ? JSON.stringify(d.AnswerKey) : String(d.AnswerKey || '-');
-        const isEssay = d.QuestionType === 'ESSAY';
         return `
           <tr>
             <td><strong>#${d.Number}</strong></td>
-            <td><span class="badge ${isEssay ? 'badge-yellow' : 'badge-blue'}">${escapeHtml(d.QuestionType)}</span></td>
+            <td><span class="badge badge-blue">${escapeHtml(d.QuestionType)}</span></td>
             <td>${formatRichText(d.QuestionText)}</td>
-            <td style="${isEssay ? 'white-space:pre-wrap; min-width:220px; background:#fefce8;' : ''}"><strong>${escapeHtml(stuAnsStr)}</strong></td>
-            <td>${isEssay ? '<span class="badge badge-yellow">Koreksi Manual</span>' : `<span class="badge badge-green">${escapeHtml(keyStr)}</span>`}</td>
-            <td>${isEssay ? '<span class="badge badge-gray">Manual</span>' : `<strong>${d.ScoreObtained} / ${d.MaxScore}</strong>`}</td>
+            <td><strong>${escapeHtml(stuAnsStr)}</strong></td>
+            <td><span class="badge badge-green">${escapeHtml(keyStr)}</span></td>
+            <td><strong>${d.ScoreObtained} / ${d.MaxScore}</strong></td>
             <td style="font-size:12px;">${escapeHtml(d.Discussion)}</td>
           </tr>
         `;
@@ -5748,8 +5671,7 @@
         PG: 'PILIHAN GANDA (1 Jawaban Benar)',
         PGK: 'PILIHAN GANDA KOMPLEKS (Bisa Pilih Lebih dari 1)',
         MENJODOHKAN: 'MENJODOHKAN PASANGAN',
-        BENAR_SALAH: 'PERNYATAAN BENAR / SALAH',
-        ESSAY: 'SOAL ESSAY / URAIAN (Jawaban Ketik Bebas)'
+        BENAR_SALAH: 'PERNYATAAN BENAR / SALAH'
       };
       document.getElementById('runnerQTypeBadge').textContent = typeLabels[q.QuestionType] || q.QuestionType;
       document.getElementById('runnerDoubtCheckbox').checked = Boolean(saved.isDoubt);
@@ -5878,32 +5800,7 @@
             </table>
           </div>
         `;
-      } else if (q.QuestionType === 'ESSAY') {
-        const curText = (saved.answer !== null && saved.answer !== undefined) ? String(saved.answer) : '';
-        const scrCls = getScriptClass(curText);
-        const isAr = hasArabicText(curText);
-        area.innerHTML = `
-          <div style="background:#f8fafc; padding:16px; border-radius:10px; border:1px solid var(--border);">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-              <label style="margin:0; font-weight:700; color:var(--primary-dark);">
-                <i class="fa-solid fa-pen-nib"></i> Tuliskan Jawaban Uraian Anda:
-              </label>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-outline btn-sm" onclick="setEssayScriptMode('normal')">Normal (LTR)</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="setEssayScriptMode('arabic')" style="font-weight:700;">عربي (RTL)</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="setEssayScriptMode('regional')">Aksara Daerah</button>
-              </div>
-            </div>
-            <textarea id="runnerEssayTextarea" class="form-control ${scrCls}" dir="${isAr ? 'rtl' : 'auto'}" rows="7" style="font-size:15px; line-height:1.7;"
-              placeholder="Ketik jawaban essay Anda di sini (mendukung Latin, Arab RTL, &amp; Aksara Daerah)..."
-              oninput="handleInputEssayAnswer('${q.QuestionID}', this.value)"
-              onblur="flushEssayAutoSave('${q.QuestionID}')">${escapeHtml(curText)}</textarea>
-            <div style="font-size:12px; color:var(--text-muted); margin-top:8px;">
-              * Jawaban Anda tersimpan otomatis ke server beberapa saat setelah Anda mengetik.
-            </div>
-          </div>
-        `;
-      }
+        }
       renderMathJax(document.querySelector('.question-stage'));
     }
 
@@ -5911,7 +5808,14 @@
       const cur = STATE.examRunner.answers[questionId] || { answer: null, isDoubt: false };
       cur.answer = optionLabel;
       STATE.examRunner.answers[questionId] = cur;
-      renderCurrentExamQuestion();
+
+      document.querySelectorAll('#runnerAnswerOptionsArea .option-choice-card').forEach(card => {
+        const isMatch = card.getAttribute('onclick')?.includes(`'${optionLabel}'`);
+        card.classList.toggle('selected', isMatch);
+        const inp = card.querySelector('input[type="radio"]');
+        if (inp) inp.checked = isMatch;
+      });
+
       renderExamNavGrid();
       triggerAutoSaveAnswer(questionId);
     }
@@ -6466,39 +6370,23 @@
       const cfg = parseV51Config();
       const isOn = Boolean(cfg.tok);
       const curTok = getActiveGlobalTokenForExam();
-
-      // Elemen di Tab Monitoring
       const badge = document.getElementById('monTokenStatusBadge');
       const codeEl = document.getElementById('monTokenCodeDisplay');
       const cdEl = document.getElementById('monTokenCountdownText');
       const btnTog = document.getElementById('btnToggleTokenActive');
       const btnRot = document.getElementById('btnRotateTokenNow');
-
-      // Elemen di Tab Rilis Token (Menu Baru)
-      const relBadge = document.getElementById('relTokenStatusBadge');
-      const relCodeEl = document.getElementById('relTokenCodeDisplay');
-      const relCdEl = document.getElementById('relTokenCountdownText');
-      const relBtnTog = document.getElementById('btnRelToggleTokenActive');
-      const relBtnRot = document.getElementById('btnRelRotateTokenNow');
-      const relBtnCopy = document.getElementById('btnRelCopyToken');
-
-      const badgeText = isOn ? 'AKTIF (ROTASI 5 MENIT)' : 'NONAKTIF';
-      const badgeClass = 'badge ' + (isOn ? 'badge-green' : 'badge-gray');
-      const codeText = isOn ? (curTok || '------') : 'OFF';
-      const togHtml = isOn
-        ? '<i class="fa-solid fa-power-off"></i> Nonaktifkan Token'
-        : '<i class="fa-solid fa-power-off"></i> Aktifkan Token';
-
-      if (badge) { badge.textContent = badgeText; badge.className = badgeClass; }
-      if (codeEl) codeEl.textContent = codeText;
-      if (btnTog) { btnTog.innerHTML = togHtml; btnTog.className = 'btn btn-sm ' + (isOn ? 'btn-danger' : 'btn-primary'); }
+      if (badge) {
+        badge.textContent = isOn ? 'AKTIF (ROTASI 5 MENIT)' : 'NONAKTIF';
+        badge.className = 'badge ' + (isOn ? 'badge-green' : 'badge-gray');
+      }
+      if (codeEl) codeEl.textContent = isOn ? (curTok || '------') : 'OFF';
+      if (btnTog) {
+        btnTog.innerHTML = isOn
+          ? '<i class="fa-solid fa-power-off"></i> Nonaktifkan Token'
+          : '<i class="fa-solid fa-power-off"></i> Aktifkan Token';
+        btnTog.className = 'btn btn-sm ' + (isOn ? 'btn-danger' : 'btn-primary');
+      }
       if (btnRot) btnRot.classList.toggle('hidden', !isOn);
-
-      if (relBadge) { relBadge.textContent = badgeText; relBadge.className = badgeClass; }
-      if (relCodeEl) relCodeEl.textContent = codeText;
-      if (relBtnTog) { relBtnTog.innerHTML = togHtml; relBtnTog.className = 'btn ' + (isOn ? 'btn-danger' : 'btn-primary'); }
-      if (relBtnRot) relBtnRot.classList.toggle('hidden', !isOn);
-      if (relBtnCopy) relBtnCopy.classList.toggle('hidden', !isOn);
 
       if (_tokenCountdownTimer) { clearInterval(_tokenCountdownTimer); _tokenCountdownTimer = null; }
       if (isOn) {
@@ -6507,15 +6395,8 @@
           const rem = Math.max(0, 300 - elapsed);
           const m = String(Math.floor(rem / 60)).padStart(2, '0');
           const s = String(rem % 60).padStart(2, '0');
-          const cdHtml = 'Token otomatis berganti dalam <strong>' + m + ':' + s + '</strong>';
-          if (cdEl) cdEl.innerHTML = cdHtml;
-          if (relCdEl) relCdEl.innerHTML = cdHtml;
-
-          const monOpen = !document.getElementById('tabMonitoring').classList.contains('hidden');
-          const relTabEl = document.getElementById('tabReleaseToken');
-          const relOpen = relTabEl && !relTabEl.classList.contains('hidden');
-
-          if (rem <= 0 && (monOpen || relOpen)) {
+          if (cdEl) cdEl.innerHTML = 'Token otomatis berganti dalam <strong>' + m + ':' + s + '</strong>';
+          if (rem <= 0 && !document.getElementById('tabMonitoring').classList.contains('hidden')) {
             clearInterval(_tokenCountdownTimer);
             _tokenCountdownTimer = null;
             if (!getCurrentProctorInfo() && STATE.session && STATE.session.IsAdmin !== false) {
@@ -6530,54 +6411,10 @@
         tick();
         _tokenCountdownTimer = setInterval(tick, 1000);
       } else {
-        const offText = 'Token tidak aktif (siswa langsung masuk ujian tanpa token)';
-        if (cdEl) cdEl.textContent = offText;
-        if (relCdEl) relCdEl.textContent = offText;
+        if (cdEl) cdEl.textContent = 'Token tidak aktif (siswa langsung masuk ujian tanpa token)';
       }
-      renderReleaseTokenExamsTable();
     }
 
-    async function refreshReleaseTokenView() {
-      try {
-        const pubSt = await callBackend('getPublicSettings', [], null);
-        if (pubSt) STATE.settings = pubSt;
-      } catch (e) {}
-      applyTokenStatusUI();
-      renderReleaseTokenExamsTable();
-    }
-
-    function renderReleaseTokenExamsTable() {
-      const tbody = document.getElementById('releaseTokenExamsTableBody');
-      if (!tbody) return;
-      const activeExams = (STATE.master.exams || []).filter(ex => ex.Status === 'Aktif');
-      if (activeExams.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px;">Belum ada ujian berstatus Aktif.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = activeExams.map(ex => `
-        <tr>
-          <td><strong>${escapeHtml(ex.ExamTitle)}</strong></td>
-          <td>${escapeHtml(ex.SubjectName)}</td>
-          <td>${escapeHtml(ex.ExamDate)} (${escapeHtml(ex.StartTime)} - ${escapeHtml(ex.EndTime)})</td>
-          <td><code style="font-weight:800; font-size:14px; color:var(--primary-dark);">${escapeHtml(ex.Token || '-')}</code></td>
-          <td>${renderExamStatusBadge(ex.Status)}</td>
-        </tr>
-      `).join('');
-    }
-
-    function copyCurrentReleaseToken() {
-      const tok = getActiveGlobalTokenForExam();
-      if (!tok) {
-        showToast('Token belum aktif.', 'warning');
-        return;
-      }
-      navigator.clipboard.writeText(tok).then(() => {
-        showToast('Token "' + tok + '" berhasil disalin!', 'success');
-      }).catch(() => {
-        showToast('Gagal menyalin token secara otomatis.', 'error');
-      });
-    }
-    
     async function handleToggleGlobalToken() {
       const cfg = parseV51Config();
       const nextOn = !Boolean(cfg.tok);
@@ -7054,14 +6891,14 @@
       const stripHtml = s => String(s || '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').trim();
       const mkP = (txt, bold) => '<w:p><w:r>' + (bold ? '<w:rPr><w:b/></w:rPr>' : '') + '<w:t xml:space="preserve">' + escXml(txt) + '</w:t></w:r></w:p>';
       const s = STATE.settings || {};
-      let body = mkP('EKSPOR BANK SOAL — ' + (s.SCHOOL_NAME || 'CBT PRO'), true);
+      let body = mkP('EKSPOR BANK SOAL — ' + (s.SCHOOL_NAME || 'CBT PRO ASESMEN'), true);
       body += mkP('Total Soal Diekspor: ' + list.length + ' Butir', false);
       body += mkP('================================================================================', false);
       list.forEach((q, idx) => {
         body += mkP('[SOAL]', true);
         body += mkP('NO: ' + (idx + 1), false);
         body += mkP('JENIS: ' + (q.QuestionType || 'PG'), false);
-        body += mkP('BOBOT: ' + (q.Weight || 1), false);
+        body += mkP('BOBOT: 1', false);
         body += mkP('KESULITAN: ' + (q.Difficulty || 'Sedang'), false);
         body += mkP('SOAL: ' + stripHtml(q.QuestionText), true);
         const opts = q.Options || [];
@@ -7069,13 +6906,11 @@
           opts.forEach((o, oi) => { body += mkP('PASANGAN_' + (oi + 1) + ': ' + stripHtml(o.OptionText) + ' => ' + stripHtml(o.PairText), false); });
         } else if (q.QuestionType === 'BENAR_SALAH') {
           opts.forEach((o, oi) => { body += mkP('PERNYATAAN_' + (oi + 1) + ': ' + stripHtml(o.OptionText) + ' => ' + (o.PairText || (String(o.IsCorrect).toUpperCase() === 'TRUE' ? 'BENAR' : 'SALAH')), false); });
-        } else if (q.QuestionType !== 'ESSAY') {
+        } else {
           opts.forEach(o => { body += mkP((o.OptionLabel || '') + '. ' + stripHtml(o.OptionText), false); });
           const kStr = typeof q.AnswerKey === 'object' ? JSON.stringify(q.AnswerKey) : String(q.AnswerKey || '');
           body += mkP('KUNCI: ' + kStr, true);
         }
-        if (q.Discussion) body += mkP('PEMBAHASAN: ' + stripHtml(q.Discussion), false);
-        body += mkP('', false);
       });
       const xh = '\x3c?xml version="1.0" encoding="UTF-8"?\x3e';
       const xhs = '\x3c?xml version="1.0" encoding="UTF-8" standalone="yes"?\x3e';
@@ -7762,9 +7597,7 @@
       const qType = document.getElementById('mdlQType') ? document.getElementById('mdlQType').value : 'PG';
       const opts = window._editorCurrentOptions || [];
 
-      const optsHtml = qType === 'ESSAY'
-        ? `<textarea class="form-control" rows="3" disabled placeholder="Area ketik jawaban essay siswa (tidak diperiksa otomatis)..."></textarea>`
-        : opts.map(o => {
+        const optsHtml = opts.map(o => {
         const lbl = escapeHtml(o.OptionLabel);
         const txt = formatRichText(o.OptionText);
         const isArOpt = hasArabicText(o.OptionText);
@@ -7998,7 +7831,7 @@
       const escXml = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       const s = STATE.settings || {};
       const mkP = (txt, bold) => '<w:p><w:r>' + (bold ? '<w:rPr><w:b/></w:rPr>' : '') + '<w:t xml:space="preserve">' + escXml(txt) + '</w:t></w:r></w:p>';
-      let body = mkP('REKAP JAWABAN ESSAY SISWA — ' + (s.SCHOOL_NAME || 'CBT PRO'), true);
+      let body = mkP('REKAP JAWABAN ESSAY SISWA — ' + (s.SCHOOL_NAME || 'CBT PRO ASESMEN'), true);
       body += mkP('Ujian: ' + data.exam.ExamTitle + ' | Mata Pelajaran: ' + (data.exam.SubjectName || '-'), false);
       body += mkP('--------------------------------------------------------------------------------', false);
       data.rows.forEach((r, i) => {
@@ -8140,7 +7973,7 @@
     }
 
   
-    /* ================= CBT PRO CORE FUNCTIONS (GAS SAFE) ================= */
+    /* ================= CBT PRO ASESMEN CORE FUNCTIONS (GAS SAFE) ================= */
     const V60_THEMES = {
       blue:    { primary: '#2563eb', dark: '#1e3a8a', secondary: '#0284c7', light: '#eff6ff', darkLight: 'rgba(37, 99, 235, 0.22)' },
       emerald: { primary: '#059669', dark: '#065f46', secondary: '#10b981', light: '#ecfdf5', darkLight: 'rgba(5, 150, 105, 0.22)' },
@@ -8906,7 +8739,7 @@
     document.addEventListener('DOMContentLoaded', () => { applySavedThemeAndDarkMode(); });
 
   
-    /* ================= CBT PRO TAMBAHAN: QR LOGIN, ZOOM SOAL, FILTER ADMIN, KOP KARTU ================= */
+    /* ================= CBT PRO ASESMEN TAMBAHAN: QR LOGIN, ZOOM SOAL, FILTER ADMIN, KOP KARTU ================= */
     const QR_GF_EXP = new Array(512);
     const QR_GF_LOG = new Array(256);
     (function initQrGf() {
@@ -9110,7 +8943,7 @@
         } catch (e) {}
       }
       if (!u || !p) {
-        showToast('QR Code tidak dikenali sebagai Kartu Peserta CBT Pro.', 'error');
+        showToast('QR Code tidak dikenali sebagai Kartu Peserta Asesmen.', 'error');
         return false;
       }
       stopQrLoginScanner();
